@@ -97,7 +97,7 @@ jobs:
           flags: ' -K scanner'
           # PyPy tests: root only
         - os: ubuntu-latest
-          python: pypy3.9
+          python: pypy3.11
           mode: root
           flags: ' -K scanner'
           # Libpcap test
