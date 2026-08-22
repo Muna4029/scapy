@@ -52,7 +52,9 @@ receiver.start()
 assert reset_started.wait(timeout=1)
 sender = Thread(target=send_second)
 sender.start()
-sender_finished.wait(timeout=0.1)
+# The sender must remain blocked while the receiver resets the event. Keep
+# this in an assertion: UTscapy treats a bare False expression as a failure.
+assert not sender_finished.wait(timeout=0.1)
 allow_reset.set()
 receiver.join(timeout=1)
 sender.join(timeout=1)
